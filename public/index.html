@@ -1,0 +1,61 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width,initial-scale=1">
+  <meta name="theme-color" content="#232d51">
+  <meta name="description" content="Explore the logistic and Ricker maps. Change a starting point, compare trajectories, and discover how simple equations produce complex behavior.">
+  <meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self'; style-src 'self'; img-src 'self' blob: data:; connect-src 'none'; object-src 'none'; base-uri 'none'; form-action 'none'">
+  <title>Chaos Lab — An explorer of nonlinear dynamics</title>
+  <link rel="icon" href="./favicon.svg" type="image/svg+xml">
+  <link rel="stylesheet" href="./styles.css">
+  <script src="./app.js" type="module"></script>
+</head>
+<body>
+  <a class="skip-link" href="#workspace">Skip to charts</a>
+  <header class="app-header">
+    <a class="brand" href="./" aria-label="Chaos Lab home"><span class="brand-icon" aria-hidden="true">χ</span><span>Chaos Lab<small>NONLINEAR DYNAMICS</small></span></a>
+    <nav aria-label="App tools">
+      <button class="button quiet" id="help">Field guide</button>
+      <a class="button quiet" href="https://github.com/KumquatPye2/Chaos" target="_blank" rel="noopener noreferrer" aria-label="View source on GitHub (opens in a new tab)">GitHub</a>
+      <button class="button" id="save">Save experiment</button>
+      <label class="button" for="open">Open experiment</label><input class="visually-hidden" type="file" id="open" accept=".json,application/json">
+    </nav>
+  </header>
+  <main class="layout">
+    <aside class="sidebar" aria-label="Experiment controls">
+      <span class="eyebrow">SET THE CONDITIONS</span>
+      <h1>A small change.<br> A different future.</h1>
+      <p class="intro">Follow a simple equation, one cycle at a time.</p>
+      <form id="controls">
+        <fieldset class="model-picker"><legend>Choose your model</legend><label><input type="radio" name="model" value="logistic" checked><span><strong>Logistic map</strong><small>Growth meets a limit</small></span></label><label><input type="radio" name="model" value="ricker"><span><strong>Ricker map</strong><small>Density shapes the next cycle</small></span></label></fieldset>
+        <div class="field-heading"><label for="rate">Growth rate</label><span>r</span></div>
+        <input id="rate" type="number" min="0" max="4" step="any" value="3" required aria-describedby="rate-note">
+        <input id="rate-slider" type="range" min="0" max="4" step="0.001" value="3" aria-label="Adjust growth rate">
+        <p id="rate-note" class="field-note">Explore r between 0 and 4.</p>
+        <div id="capacity-field" hidden><div class="field-heading"><label for="capacity">Carrying capacity</label><span>k</span></div><input id="capacity" type="number" min="0.000001" max="1000000" step="any" value="1" required><p class="field-note">The population scale for the Ricker model.</p></div>
+        <div class="field-heading"><label for="initial">Initial value</label><span>x₀</span></div><input id="initial" type="number" min="0" max="1" step="any" value="0.1" required><p id="initial-note" class="field-note">Starting population, normalized from 0 to 1.</p>
+        <div class="field-heading"><label for="cycles">Cycles</label><span>n</span></div><input id="cycles" type="number" min="1" max="5000" step="1" value="100" required><p class="field-note">Compute 1–5,000 iterations.</p>
+        <div class="compare-control"><label class="check-label" for="compare"><input id="compare" type="checkbox"><span>Compare a nearby start</span></label><p class="field-note">Same equation. A slightly different x₀.</p><div id="difference-field" hidden><label for="difference">Initial difference</label><input id="difference" type="number" min="0.000000000001" max="0.1" step="any" value="0.000001"><p class="field-note">The second trajectory starts at x₀ + Δ.</p></div></div>
+        <button class="button primary full" type="submit">Run experiment</button>
+      </form>
+      <section class="presets" aria-label="Starting points"><h2>Try a starting point</h2><button data-preset="settle"><span class="preset-icon" aria-hidden="true">―</span><span><strong>Find a rhythm</strong><small>Watch a trajectory settle</small></span></button><button data-preset="alternate"><span class="preset-icon" aria-hidden="true">∿</span><span><strong>Back and forth</strong><small>Look for a repeating pattern</small></span></button><button data-preset="sensitive"><span class="preset-icon" aria-hidden="true">≋</span><span><strong>Two nearby beginnings</strong><small>Explore sensitivity to a small change</small></span></button></section>
+      <p class="sidebar-note">Calculated on your device.<br>No account. No data uploads.</p>
+    </aside>
+    <section id="workspace" class="workspace" aria-label="Experiment results" tabindex="-1">
+      <div class="workspace-heading"><div><span class="eyebrow">SIMPLE EQUATIONS, UNEXPECTED OUTCOMES</span><h2>See where the system goes.</h2></div><span class="badge">DISCRETE TIME</span></div>
+      <p id="notice" class="notice" role="status" hidden></p>
+      <section class="equation-strip" aria-label="Active equation"><div><span id="model-label">THE LOGISTIC MAP</span><p id="equation">x<sub>n+1</sub> = r x<sub>n</sub> (1 − x<sub>n</sub>)</p></div><p id="model-description">Each result becomes the next starting point.</p></section>
+      <div class="stats" aria-label="Computed results"><div><span>SELECTED VALUE</span><strong id="stat-value">—</strong><small id="stat-cycle">at cycle 100</small></div><div><span>OBSERVED RANGE</span><strong id="stat-range">—</strong><small>across the computed trajectory</small></div><div><span>COMPUTED CYCLES</span><strong id="stat-cycles">100</strong><small>plus the initial value</small></div><div><span>FINAL SEPARATION</span><strong id="stat-separation">—</strong><small id="separation-note">enable comparison to explore</small></div></div>
+      <section class="panel trajectory-panel" aria-labelledby="trajectory-title"><div class="panel-heading"><div><span class="eyebrow">THE EVOLUTION</span><h3 id="trajectory-title">One cycle leads to the next.</h3><p>Population x plotted against cycle n.</p></div><div class="legend"><span><i class="primary-swatch"></i>Original start</span><span id="comparison-legend" hidden><i class="compare-swatch"></i>Nearby start</span></div></div><div id="trajectory-chart" class="chart"></div><div class="timeline"><label for="inspect">Inspect cycle <output id="inspect-label" for="inspect">100</output></label><input id="inspect" type="range" min="0" max="100" value="100"><span id="inspect-end">100</span></div><div class="chart-toolbar"><span id="parameter-summary">r = 3 · x₀ = 0.1</span><div><button class="button quiet" id="export-svg">SVG</button><button class="button quiet" id="export-png">PNG</button><button class="button" id="export-csv">Export CSV</button></div></div></section>
+      <div class="detail-grid">
+        <section class="panel" aria-labelledby="return-title"><div class="panel-heading"><div><span class="eyebrow">THE RELATIONSHIP</span><h3 id="return-title">A return map.</h3><p>Each point pairs xₙ with the value that follows it.</p></div></div><div id="return-chart" class="chart return-chart"></div><p class="panel-footnote">The diagonal marks equal consecutive values. A fixed point lies on this line.</p></section>
+        <section class="panel orbit-panel" aria-labelledby="orbit-title"><div class="panel-heading"><div><span class="eyebrow">THE NUMBERS</span><h3 id="orbit-title">Look a little closer.</h3><p id="table-description">Values around the selected cycle.</p></div></div><div class="table-scroll"><table><thead><tr><th scope="col">Cycle</th><th scope="col">Original x</th><th scope="col" id="nearby-header" hidden>Nearby x</th></tr></thead><tbody id="orbit-rows"></tbody></table></div><p class="panel-footnote">Rounded for readability. CSV exports retain full numeric precision.</p></section>
+      </div>
+      <section class="observation"><span aria-hidden="true">∿</span><div><h3>What do you notice?</h3><p id="observation-text">Try increasing the growth rate. A steady value can give way to oscillations and more intricate patterns.</p></div><button class="button quiet" id="more-help">Explore the field guide</button></section>
+      <footer><span>Chaos Lab · An explorer of nonlinear dynamics</span><span>Logistic & Ricker maps · Runs in your browser</span></footer>
+    </section>
+  </main>
+  <dialog id="guide"><div class="dialog-heading"><span class="eyebrow">THE FIELD GUIDE</span><button class="button quiet" id="close-guide" aria-label="Close field guide">Close</button></div><h2>Simple does not always mean predictable.</h2><p>These models update a population in discrete cycles. Start with x₀, apply the equation, then feed the output back into the same equation. The growth rate r controls how strongly the population responds.</p><h3>Two ways to model growth</h3><p><strong>Logistic map:</strong> xₙ₊₁ = r xₙ (1 − xₙ). The population is normalized. With 0 ≤ r ≤ 4 and 0 ≤ x₀ ≤ 1, the values stay between 0 and 1.</p><p><strong>Ricker map:</strong> xₙ₊₁ = xₙ exp[r (1 − xₙ / k)]. Here k sets the carrying-capacity scale. Values can rise above k before the density-dependent response brings them down.</p><h3>Things to try</h3><ol><li>Choose a preset and look for a settled value or repeating pattern.</li><li>Move r slightly and run again. Both maps can produce complicated trajectories for some parameters.</li><li>Enable the nearby-start comparison. Two initial values separated by a small Δ can eventually produce very different trajectories.</li><li>Inspect a cycle with the slider. The return map and table show the corresponding values.</li></ol><h3>Read the evidence carefully</h3><p>A finite plot illustrates behavior for the chosen initial value and parameters; it does not prove chaos. Final separation is the absolute difference at the last computed cycle, not a Lyapunov exponent. The return map shows up to 500 evenly sampled transitions; SVG and CSV exports use the full time series.</p><h3>Reproducible experiments</h3><p>Save your parameters as JSON and open them again later. Calculations use JavaScript double precision. The original ASP.NET app used single-precision floats, so especially in sensitive regimes, long trajectories can differ even with the same inputs. CSV includes cycle 0 and every computed cycle.</p><p class="field-note">All calculations and file operations happen on this device. The app sends no experiment data to a server.</p></dialog>
+</body>
+</html>

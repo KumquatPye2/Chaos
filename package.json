@@ -1,0 +1,15 @@
+{
+  "name": "chaos-dynamics-lab",
+  "version": "1.0.0",
+  "private": true,
+  "type": "module",
+  "description": "An interactive logistic and Ricker map explorer, rebuilt for the web.",
+  "engines": { "node": ">=22" },
+  "scripts": {
+    "dev": "node scripts/serve.mjs public",
+    "start": "node scripts/serve.mjs dist",
+    "build": "node scripts/build.mjs",
+    "test": "node --test",
+    "check": "node --check public/app.js && node --check public/models.js && node --check scripts/build.mjs && node --check scripts/serve.mjs"
+  }
+}
